@@ -1,3 +1,23 @@
+# Patches for the M3E desktop (not upstream)
+
+This branch carries a small set of local patches on top of **dmy3k/gnome-adaptive-brightness** `v33`. It is a fork kept for people who want
+the same behaviour; it is **not** a contribution and not a replacement for the original project: install the original
+from extensions.gnome.org or its own releases unless you want these changes. Credit and licence stay with the upstream authors.
+
+Why a fork and not a pull request: 'keyboard-fade' is a cosmetic change that rewrites a setter and breaks 15 upstream tests; the three fixes (idle after login, idle with an inhibitor, first ramp) are open as dmy3k/gnome-adaptive-brightness#35 to #37 and will be dropped here when merged.
+
+What the branch adds:
+
+- keyboard backlight fades instead of jumping
+- keyboard backlight idle after login (PR #35), with an idle inhibitor held (PR #36)
+- first brightness ramp starts from the brightness on the screen (PR #37)
+
+
+The patches were written with an AI assistant (Claude, Anthropic) and reviewed and tested by their submitter on GNOME Shell 51
+(Debian). They were not tested on other setups. Every commit on the branch is one patch; `git log v33..HEAD` lists them.
+
+---
+
 # Adaptive brightness
 
 GNOME Shell extension that automatically adjusts your screen brightness based on ambient light conditions, helping to reduce eye strain and save energy. It also includes an optional keyboard backlight service that runs automatically based on ambient light.
